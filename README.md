@@ -1,17 +1,27 @@
-# React + Vite
+# JCE Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive React portfolio based on the supplied desktop and mobile UI references, with dark and light themes.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+`npm run build` creates the production output; `npm run lint` checks the source.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Personalize
 
-## Expanding the Oxlint configuration
+Edit `src/data.js` to add your GitHub, LinkedIn, email (`mailto:you@example.com`), and Discord destinations. Empty destinations display a contact notice until you add them.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# jce-portfolio
+Replace `public/profile.png` with your preferred portrait. Project previews in `public/projects/` are illustrative SVG artwork; update the image paths and project descriptions in `src/data.js` with your real screenshots and details.
+
+## Features
+
+- Persistent dark/light theme preference
+- Desktop navigation and collapsible mobile menu
+- Responsive skills grid and project cards
+- Horizontal desktop / vertical mobile journey timeline
+- Project detail dialog, expandable skill details, and back-to-top link
+- Keyboard focus states and reduced-motion support

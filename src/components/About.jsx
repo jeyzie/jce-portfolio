@@ -1,92 +1,45 @@
-function About() {
+import {
+  ArrowRight,
+  GraduationCap,
+  Gamepad2,
+  Lightbulb,
+  Coffee,
+} from 'lucide-react';
+
+const traits = [
+  [GraduationCap, 'BSIT Student'],
+  [Gamepad2, 'Gamer'],
+  [Lightbulb, 'Always Learning'],
+  [Coffee, 'Coffee Powered'],
+];
+
+export default function About() {
   return (
-    <section className="about" id="about">
-
-      <div className="section-heading">
-        <p className="section-label">ABOUT ME</p>
-
+    <section className="section about" id="about">
+      <div className="about-text">
         <h2>
-          A little about <span>who I am.</span>
+          <span className="slashes">/</span> About Me
         </h2>
+        <p>
+          I’m John Carlo Enriquez, a BSIT student and an aspiring developer.
+          I’m passionate about learning, building projects,
+          exploring AI technologies, and turning ideas into functional
+          applications or to reality. I enjoy solving problems, improving my skills, and
+          creating solutions that can make a real impact.
+        </p>
+        <a className="btn-primary btn-pill" href="#journey">
+          Learn More <ArrowRight size={15} />
+        </a>
       </div>
 
-
-      <div className="about-content">
-
-        <div className="about-text">
-
-          <p>
-            I'm <strong>John Carlo Enriquez</strong>, a BSIT student
-            and aspiring developer who enjoys building applications,
-            learning new technologies, and turning ideas into useful
-            digital solutions.
-          </p>
-
-          <p>
-            My journey in IT has allowed me to work with web
-            development, mobile applications, databases, and
-            emerging technologies.
-          </p>
-
-          <p>
-            I'm continuously improving my programming skills and
-            looking for opportunities to grow as a developer.
-          </p>
-
-        </div>
-
-
-        <div className="about-cards">
-
-          <div className="about-card">
-            <div className="about-card-icon">🎓</div>
-
-            <h3>BSIT Student</h3>
-
-            <p>
-              Information Technology
-            </p>
+      <div className="about-cards">
+        {traits.map(([Icon, label]) => (
+          <div className="about-card" key={label}>
+            <Icon size={30} strokeWidth={1.6} />
+            <span>{label}</span>
           </div>
-
-
-          <div className="about-card">
-            <div className="about-card-icon">💻</div>
-
-            <h3>Aspiring Developer</h3>
-
-            <p>
-              Building & learning
-            </p>
-          </div>
-
-
-          <div className="about-card">
-            <div className="about-card-icon">🚀</div>
-
-            <h3>Always Learning</h3>
-
-            <p>
-              Improving my skills
-            </p>
-          </div>
-
-
-          <div className="about-card">
-            <div className="about-card-icon">💡</div>
-
-            <h3>Problem Solver</h3>
-
-            <p>
-              Turning ideas into solutions
-            </p>
-          </div>
-
-        </div>
-
+        ))}
       </div>
-
     </section>
   );
 }
-
-export default About;

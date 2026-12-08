@@ -1,121 +1,71 @@
-import {
-  FaGithub,
-  FaLinkedin,
-  FaGoogle,
-  FaDiscord
-} from "react-icons/fa";
+import { ArrowRight } from 'lucide-react';
+import SocialLinks from './SocialLinks';
 
-function Hero() {
+export default function Hero() {
   return (
     <section className="hero" id="home">
-
-      {/* LEFT SIDE */}
-
       <div className="hero-content">
-
         <p className="hero-greeting">
-          <span>●</span> Hi, I'm
+          <span aria-hidden="true" /> Hi, I’m
         </p>
-
         <h1>
           JOHN CARLO
           <br />
           <span>ENRIQUEZ</span>
         </h1>
-
         <p className="hero-role">
-          BSIT Student&nbsp; | &nbsp;Aspiring Developer
+          BSIT Student <span>|</span> Aspiring Developer
         </p>
-
         <p className="hero-description">
-          "I build, learn, and turn ideas
+          “I build, learn, and turn ideas
           <br />
-          into reality."
+          into reality.”
         </p>
 
         <div className="hero-buttons">
-
           <a href="#projects" className="btn-primary">
-            View My Projects
+            View My Projects <ArrowRight size={16} />
           </a>
-
           <a href="#contact" className="btn-secondary">
             Contact Me
           </a>
-
         </div>
 
-
-        {/* SOCIAL MEDIA */}
-
-        <div className="social-links">
-
-          <a
-            href="#"
-            aria-label="GitHub"
-          >
-            <FaGithub />
-          </a>
-
-          <a
-            href="#"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedin />
-          </a>
-
-          <a
-            href="#"
-            aria-label="Email"
-          >
-            <FaGoogle />
-          </a>
-
-          <a
-            href="#"
-            aria-label="Discord"
-          >
-            <FaDiscord />
-          </a>
-
-        </div>
-
+        <SocialLinks />
       </div>
 
-
-      {/* RIGHT SIDE */}
-
       <div className="hero-visual">
+        <div className="purple-shape" aria-hidden="true" />
 
-        {/* Purple background */}
-        <div className="purple-shape"></div>
+        <div className="editor-decoration" aria-hidden="true">
+          <div>
+            <i />
+            <i />
+            <i />
+          </div>
+          <pre>
+            {
+              'const developer = {\n  name: "John Carlo",\n  passion: "building",\n  learning: true\n};\n\ncreateSomethingGreat();'
+            }
+          </pre>
+        </div>
 
-
-        {/* Profile photo */}
         <div className="hero-photo">
           <img
             src="/profile.png"
-            alt="John Carlo Enriquez"
+            alt="Portrait illustration of John Carlo Enriquez"
+            fetchPriority="high"
           />
         </div>
 
+        <pre
+          className="code-box"
+          aria-label="Code: while alive, learn, build, improve"
+        >
+          {'while (alive) {\n  learn();\n  build();\n  improve();\n}'}
+        </pre>
 
-        {/* Code */}
-        <div className="code-box">
-          <span>while (alive) {"{"}</span>
-          <br />
-          <span>&nbsp;&nbsp;learn();</span>
-          <br />
-          <span>&nbsp;&nbsp;build();</span>
-          <br />
-          <span>&nbsp;&nbsp;improve();</span>
-          <br />
-          <span>{"}"}</span>
-        </div>
-
-
-        {/* Handwritten text */}
-        <div className="handwriting">
+        <p className="handwriting hero-note">
           Good
           <br />
           Code
@@ -123,40 +73,27 @@ function Hero() {
           Better
           <br />
           Future
-        </div>
+        </p>
 
-
-        {/* Student card */}
         <div className="student-card">
-
-          <small>A</small>
-
-          <p>
-            STUDENT
-            <br />
-            TODAY
-            <br />
-            A DEVELOPER
-            <br />
-            TOMORROW
-          </p>
-
-        </div>
-
-
-        {/* Decorative lines */}
-        <div className="purple-lines">
-          ╱
+          A
           <br />
-          ╱
+          STUDENT
           <br />
-          ╱
+          TODAY
+          <br />
+          A DEVELOPER
+          <br />
+          TOMORROW
+          <span className="purple-lines" aria-hidden="true">
+            ╱
+            <br />
+            ╱
+            <br />
+            ╱
+          </span>
         </div>
-
       </div>
-
     </section>
   );
 }
-
-export default Hero;
