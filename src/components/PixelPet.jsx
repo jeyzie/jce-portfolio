@@ -19,7 +19,7 @@ const SPRITE = [
 ];
 
 const COLORS = { O: '#3b2458', P: '#c9a2fa', H: '#eadbff', S: '#9d66e8' };
-const ROOM = 200; // how far Jelly can walk, in pixels
+const ROOM = 200; // how far ally can walk, in pixels
 
 export default function PixelPet() {
   const canvasRef = useRef(null);
@@ -65,7 +65,7 @@ export default function PixelPet() {
       ctx.clearRect(0, 0, 128, 112);
       ctx.save();
       if (dir === -1) {
-        // mirror Jelly when moving right
+        // mirror ally when moving right
         ctx.translate(128, 0);
         ctx.scale(-1, 1);
       }

@@ -1,5 +1,5 @@
-
 .pixel-pet-container {
+  --size: 100px; /* Jelly's size: change this */
   position: fixed;
   right: 24px;
   left: auto;
@@ -19,7 +19,7 @@
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 65px;
+  width: calc(var(--size) * 0.5);
   height: 10px;
   transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.35);
@@ -32,21 +32,20 @@
 .pixel-pet-button {
   position: relative;
   z-index: 1;
-  width: 128px;
-  height: 112px;
+  width: var(--size);
+  height: calc(var(--size) * 0.875);
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
   pointer-events: auto;
-  image-rendering: pixelated;
   -webkit-tap-highlight-color: transparent;
 }
 
 .pixel-pet-canvas {
   display: block;
-  width: 128px;
-  height: 112px;
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
 }
 
@@ -72,22 +71,20 @@
 }
 
 .pet-status {
-  color: #a78bfa;
+  color: #9f7bff;
   font-size: 10px;
 }
 
 @media (max-width: 768px) {
   .pixel-pet-container {
-    right: 8px;
-    left: auto;
-    bottom: 8px;
-    transform: scale(0.75);
-    transform-origin: bottom right;
+    --size: 56px;
+    right: 0;
+    bottom: px;
+    width: var(--size);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .pixel-pet-button {
-    animation: none;
+  .pet-message,
+  .pixel-pet-container::after {
+    display: none;
   }
 }
