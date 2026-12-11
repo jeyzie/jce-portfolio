@@ -1,0 +1,93 @@
+
+.pixel-pet-container {
+  position: fixed;
+  right: 24px;
+  left: auto;
+  bottom: 14px;
+  width: 128px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Shadow underneath the ghost */
+.pixel-pet-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 65px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  filter: blur(5px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pixel-pet-button {
+  position: relative;
+  z-index: 1;
+  width: 128px;
+  height: 112px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  image-rendering: pixelated;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pixel-pet-canvas {
+  display: block;
+  width: 128px;
+  height: 112px;
+  image-rendering: pixelated;
+}
+
+.pet-message {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 2px;
+  padding: 6px 10px;
+  color: #e9d5ff;
+  background: #211633;
+  border: 1px solid #8052b5;
+  border-radius: 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px #0004;
+}
+
+.pet-name {
+  color: #d8b4fe;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pet-status {
+  color: #a78bfa;
+  font-size: 10px;
+}
+
+@media (max-width: 768px) {
+  .pixel-pet-container {
+    right: 8px;
+    left: auto;
+    bottom: 8px;
+    transform: scale(0.75);
+    transform-origin: bottom right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-pet-button {
+    animation: none;
+  }
+}
