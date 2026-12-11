@@ -1,6 +1,23 @@
 # JCE Portfolio
 
-A responsive React portfolio based on the supplied desktop and mobile UI references, with dark and light themes.
+Hi, I'm **John Carlo Enriquez**, and this is my personal portfolio.
+
+## About me
+
+I'm part of the capstone team behind **DentaLogic**, a dental clinic system. I made the system diagrams and talked to our client to understand what the clinic needed.
+I use AI tools such as ChatGpt, Codex and Claude when coding.
+
+## Education
+
+**National Teachers College – Quiapo, Manila**
+BS Information Technology, 4th year (2023–present)
+
+**Arellano University – Malabon**
+Senior High School, STEM strand, with honors (2021–2023)
+
+## About this site
+
+A responsive React portfolio with dark and light themes, project details, a journey timeline and Jelly, a pixel ghost pet.
 
 ## Run locally
 
@@ -8,20 +25,3 @@ A responsive React portfolio based on the supplied desktop and mobile UI referen
 npm install
 npm run dev
 ```
-
-`npm run build` creates the production output; `npm run lint` checks the source.
-
-## Personalize
-
-Edit `src/data.js` to add your GitHub, LinkedIn, email (`mailto:you@example.com`), and Discord destinations. Empty destinations display a contact notice until you add them.
-
-Replace `public/profile.png` with your preferred portrait. Project previews in `public/projects/` are illustrative SVG artwork; update the image paths and project descriptions in `src/data.js` with your real screenshots and details.
-
-## Features
-
-- Persistent dark/light theme preference
-- Desktop navigation and collapsible mobile menu
-- Responsive skills grid and project cards
-- Horizontal desktop / vertical mobile journey timeline
-- Project detail dialog, expandable skill details, and back-to-top link
-- Keyboard focus states and reduced-motion support
