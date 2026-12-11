@@ -10,7 +10,7 @@ export const contactLinks = [
 export const projects = [
   {
     title: 'DentaLogic',
-    tags: ['Web', 'AI', 'AR'],
+    tags: ['Web', 'AI', 'AR', 'Capstone'],
     description: 'Dental AR Smile Previewer & Inventory System',
     image: '/projects/dental.svg',
     detail:

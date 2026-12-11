@@ -65,10 +65,16 @@
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.8px;
+  color: #ffffff;
+}
+
+.logo span {
+  color: var(--accent);
+  margin-left: 6px;
 }
 
 [data-theme="light"] .logo {
-  color: var(--accent);
+  color: #171717;
 }
 
 .nav-links {

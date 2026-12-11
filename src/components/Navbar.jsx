@@ -20,7 +20,7 @@ export default function Navbar({ theme, onToggleTheme }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
   return <header className="navbar">
-    <a href="#home" className="logo" aria-label="JCE home">JCE</a>
+    <a href="#home" className="logo" aria-label="JCE home">JC<span>E</span></a>
     <nav id="navigation" aria-label="Main navigation" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
       {links.map(link => <a key={link} href={`#${link.toLowerCase()}`} aria-current={active === link.toLowerCase() ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{link}</a>)}
     </nav>
