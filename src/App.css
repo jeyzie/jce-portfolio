@@ -70,7 +70,7 @@
 
 .logo span {
   color: var(--accent);
-  margin-left: 6px;
+  margin-left: 0.5px;
 }
 
 [data-theme="light"] .logo {
