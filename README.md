@@ -25,3 +25,4 @@ A responsive React portfolio with dark and light themes, project details, a jour
 npm install
 npm run dev
 ```
+https://jce-portfolio.jeyzie-enriquez.workers.dev/#home
