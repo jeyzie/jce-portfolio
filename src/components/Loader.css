@@ -52,3 +52,26 @@
 
 body.is-loading { overflow: hidden; }
 body.is-loading .hero-photo img { visibility: hidden; }
+
+@media (max-width: 768px) {
+  /* lighter blur, no animated hole: it fades out instead */
+  .loader-blur {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    -webkit-mask-image: none;
+    mask-image: none;
+    will-change: opacity;
+  }
+  .ripple .loader-blur {
+    opacity: var(--o);
+    transition: none;
+  }
+
+  /* one ring instead of three */
+  .loader-ring i:nth-child(2),
+  .loader-ring i:nth-child(3) { display: none; }
+  .loader-ring i {
+    box-shadow: none;
+    will-change: width, height;
+  }
+}
