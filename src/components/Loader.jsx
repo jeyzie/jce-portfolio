@@ -16,7 +16,7 @@ export default function Loader({ onDone }) {
     let start;
     const tick = (time) => {
       start ??= time;
-      const value = Math.min(100, Math.round(((time - start) / 1200) * 100));
+      const value = Math.min(100, Math.round(((time - start) / 2000) * 100));
       setPercent(value);
       if (value < 100) frame = requestAnimationFrame(tick);
       else setReady(true);
@@ -37,24 +37,11 @@ export default function Loader({ onDone }) {
     const root = rootRef.current;
 
     async function run() {
-      // Better approach
-const getTarget = () => document.querySelector('.hero-photo img');
-
-let target = getTarget();
-if (!target) {
-  // short retry (max ~300 ms)
-  await new Promise(r => {
-    const id = setInterval(() => {
-      target = getTarget();
-      if (target) {
-        clearInterval(id);
-        r();
-      }
-    }, 50);
-    setTimeout(() => { clearInterval(id); r(); }, 300);
-  });
-}
-if (!target) return onDone();
+      const target = document.querySelector('.hero-photo img');
+      if (!target) return onDone();
+      setPhase('photo');
+      await photo.decode().catch(() => {});
+      if (cancelled) return;
 
       // Place the flying photo exactly over the real one
       const box = target.getBoundingClientRect();
@@ -86,14 +73,14 @@ if (!target) return onDone();
           { transform: `translate(${dx}px, ${dy}px) scale(${size * 1.15})`, offset: 0.7 },
           { transform: center },
         ],
-        { duration: 400, fill: 'forwards' }
+        { duration: 500, fill: 'forwards' }
       ).finished;
       if (cancelled) return;
 
       // Spin
       await photo.animate(
         [{ transform: `${center} rotateY(0deg)` }, { transform: `${center} rotateY(360deg)` }],
-        { duration: 500, easing: 'ease-in-out', fill: 'forwards' }
+        { duration: 800, easing: 'ease-in-out', fill: 'forwards' }
       ).finished;
       if (cancelled) return;
 
@@ -101,7 +88,7 @@ if (!target) return onDone();
       setPhase('leaving');
       await photo.animate(
         [{ transform: center }, { transform: 'none' }],
-        { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        { duration: 700, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
       ).finished;
       if (cancelled) return;
 
@@ -119,7 +106,7 @@ if (!target) return onDone();
       document.body.classList.remove('is-loading');
       setPhase('ripple');
 
-      const duration = 1000;
+      const duration = 1500;
       let begin;
       const grow = (time) => {
         begin ??= time;
