@@ -16,7 +16,7 @@ export default function Loader({ onDone }) {
     let start;
     const tick = (time) => {
       start ??= time;
-      const value = Math.min(100, Math.round(((time - start) / 1500) * 100));
+      const value = Math.min(100, Math.round(((time - start) / 2000) * 100));
       setPercent(value);
       if (value < 100) frame = requestAnimationFrame(tick);
       else setReady(true);
@@ -73,14 +73,14 @@ export default function Loader({ onDone }) {
           { transform: `translate(${dx}px, ${dy}px) scale(${size * 1.15})`, offset: 0.7 },
           { transform: center },
         ],
-        { duration: 450, fill: 'forwards' }
+        { duration: 500, fill: 'forwards' }
       ).finished;
       if (cancelled) return;
 
       // Spin
       await photo.animate(
         [{ transform: `${center} rotateY(0deg)` }, { transform: `${center} rotateY(360deg)` }],
-        { duration: 600, easing: 'ease-in-out', fill: 'forwards' }
+        { duration: 800, easing: 'ease-in-out', fill: 'forwards' }
       ).finished;
       if (cancelled) return;
 
