@@ -79,7 +79,7 @@
   .pixel-pet-container {
     --size: 56px;
     right: 0;
-    bottom: px;
+    bottom: 4px;
     width: var(--size);
   }
 
